@@ -34,6 +34,13 @@
 abstract class ezcAuthenticationDatabaseTieinTest extends ezcTestCase
 {
     /**
+     * The database handler the tests run against.
+     *
+     * @var ezcDbHandler
+     */
+    protected $db;
+
+    /**
      * Tests assigning an invalid value to a property.
      *
      * Expects that an ezcBaseValueException is raised by the invalid value.

@@ -37,6 +37,10 @@ include_once( __DIR__ . '/data/openid_replay_provider_wrapper.php' );
  */
 class ezcAuthenticationOpenidDbStoreTest extends ezcAuthenticationDatabaseTieinTest
 {
+    protected $origGet;
+
+    protected $origServer;
+
     protected static $tableNonces = 'openid_nonces';
     protected static $tableAssociations = 'openid_associations';
 
