@@ -42,7 +42,10 @@ The component runs on PHP 8.6. What was checked:
   raised by the component fails the run.
 - `php -l` of every file in `src/` and `tests/` on PHP 7.4 (the oldest
   version the suite runs on), 8.0 and 8.6.
-- The workflow in `.github/workflows` runs the suite on PHP 7.4 to 8.6.
+- The workflow in `.github/workflows` runs the suite on PHP 7.4 to 8.6
+  (on SQLite). It also runs the suite against MySQL 8.4, MariaDB LTS,
+  PostgreSQL 18 and Oracle Database 23 Free, started as service containers,
+  on PHP 8.0 and 8.6.
 
 The repository configures no static analysis (PHPStan, PHPCompatibility).
 
@@ -66,9 +69,10 @@ PHP 8.5 and 8.6 changes relevant to this component:
 
 Where problems could still come up:
 
-- The suite runs on SQLite (`ZETA_TESTSUITE_DSN`, default
-  `sqlite://:memory:`). MySQL, PostgreSQL and Oracle are not covered by it;
-  set `ZETA_TESTSUITE_DSN` to test against them.
+- The suite reads its database from `ZETA_TESTSUITE_DSN` (default
+  `sqlite://:memory:`); set it to test against your own server. Database
+  server versions other than the ones the workflow runs, and MSSQL, are not
+  covered.
 - Code paths without tests and the dependencies
   `se7enxweb/expcomponents-authentication` and
   `se7enxweb/expcomponents-database`.
