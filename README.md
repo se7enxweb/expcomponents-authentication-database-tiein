@@ -31,7 +31,60 @@ composer update
 vendor/bin/phpunit
 ```
 
-The suite runs on every push for PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4 and 8.5.
+The suite runs on every push for PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6.
+
+## PHP 8.6 compatibility
+
+The component runs on PHP 8.6. What was checked:
+
+- The test suite (35 tests) on PHP 8.6 and 8.5 with `error_reporting=-1`
+  and PHPUnit's `convertDeprecationsToExceptions`, so that any deprecation
+  raised by the component fails the run.
+- `php -l` of every file in `src/` and `tests/` on PHP 7.4 (the oldest
+  version the suite runs on), 8.0 and 8.6.
+- The workflow in `.github/workflows` runs the suite on PHP 7.4 to 8.6.
+
+The repository configures no static analysis (PHPStan, PHPCompatibility).
+
+What changed for 8.6:
+
+- `ezcAuthenticationDatabaseFilter::__construct()` and
+  `ezcAuthenticationOpenidDbStore::__construct()` declared `$options` as
+  implicitly nullable (`Type $options = null`), deprecated since PHP 8.4.
+  They now declare it as `?Type $options = null`, which PHP 7.1 and later
+  accept. Callers are not affected.
+- The tests declared no `$db`, `$origGet` and `$origServer` properties
+  and created them dynamically (deprecated since 8.2); with deprecations
+  as errors that skipped or failed all 35 tests. They are declared now.
+
+PHP 8.5 and 8.6 changes relevant to this component:
+
+- Implicitly nullable parameter types (deprecated since 8.4).
+- Dynamic properties (deprecated since 8.2).
+- The component builds on PDO through `se7enxweb/expcomponents-database`;
+  its PDO notes apply here too.
+
+Where problems could still come up:
+
+- The suite runs on SQLite (`ZETA_TESTSUITE_DSN`, default
+  `sqlite://:memory:`). MySQL, PostgreSQL and Oracle are not covered by it;
+  set `ZETA_TESTSUITE_DSN` to test against them.
+- Code paths without tests and the dependencies
+  `se7enxweb/expcomponents-authentication` and
+  `se7enxweb/expcomponents-database`.
+
+To find them in your own installation, run with all errors shown, including
+deprecations (`error_reporting=E_ALL`, `display_errors=1` or a log you
+read), and run the component's tests on your PHP version:
+
+```bash
+composer update
+php -d error_reporting=-1 -d display_errors=1 vendor/bin/phpunit
+```
+
+Report problems as an issue on
+[se7enxweb/expcomponents-authentication-database-tiein](https://github.com/se7enxweb/expcomponents-authentication-database-tiein/issues), with the
+PHP version, the message and the code that triggers it.
 
 ## License
 

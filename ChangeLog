@@ -1,3 +1,18 @@
+1.2.2 - Tuesday 15 December 2026
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- Fixed: ezcAuthenticationDatabaseFilter and ezcAuthenticationOpenidDbStore
+  declare their optional $options parameter as explicitly nullable;
+  implicitly nullable parameters are deprecated since PHP 8.4.
+- Fixed: The tests declare the properties they use instead of creating
+  them dynamically, so they run with deprecations treated as errors.
+- Updated: Tested on PHP 8.6. The suite passes on 8.6 and 8.5 with
+  deprecations treated as errors; every file lints on PHP 7.4, 8.0 and 8.6.
+- Updated: The workflow runs the suite on PHP 7.4 to 8.6.
+- Added: README section "PHP 8.6 compatibility": what was checked, what
+  changed, where problems could still come up and how to report them.
+
+
 1.2.1 - Friday 6 November 2026
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
